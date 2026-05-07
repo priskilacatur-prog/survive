@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SURVIVE+ | Survival Tanggal Tua</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background: #0b0b0b;
+        color: white;
+        overflow-x: hidden;
+      }
+
+    
+
+      .bg-glow {
+        position: fixed;
+        width: 500px;
+        height: 500px;
+        background: orange;
+        filter: blur(180px);
+        opacity: 0.15;
+        border-radius: 50%;
+        z-index: -1;
+      }
+
+      .bg1 {
+        top: -100px;
+        left: -100px;
+      }
+
+      .bg2 {
+        bottom: -100px;
+        right: -100px;
+      }
+
+      
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 25px 10%;
+        position: fixed;
+        width: 100%;
+        backdrop-filter: blur(10px);
+        background: rgba(0, 0, 0, 0.3);
+        z-index: 999;
+      }
+
+      .logo {
+        font-size: 28px;
+        font-weight: 700;
+        color: #ff9100;
+      }
+
+      nav ul {
+        display: flex;
+        gap: 30px;
+        list-style: none;
+      }
+
+      nav ul li a {
+        text-decoration: none;
+        color: white;
+        transition: 0.3s;
+      }
+
+      nav ul li a:hover {
+        color: #ff9100;
+      }
+
+      
+
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 120px 10%;
+      }
+
+      .hero-content h1 {
+        font-size: 72px;
+        line-height: 1.1;
+        margin-bottom: 20px;
+      }
+
+      .hero-content h1 span {
+        color: #ff9100;
+      }
+
+      .hero-content p {
+        color: #cfcfcf;
+        max-width: 700px;
+        margin: auto;
+        font-size: 18px;
+        line-height: 1.8;
+      }
+
+      .hero-btn {
+        margin-top: 40px;
+      }
+
+      .hero-btn button {
+        padding: 16px 40px;
+        border: none;
+        border-radius: 50px;
+        background: linear-gradient(45deg, #ff9100, #ffbf00);
+        color: black;
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.4s;
+        box-shadow: 0 0 25px rgba(255, 145, 0, 0.4);
+      }
+
+      .hero-btn button:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 40px rgba(255, 145, 0, 0.8);
+      }
+
+      
+
+      .calculator {
+        padding: 100px 10%;
+      }
+
+      .title {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .title h2 {
+        font-size: 48px;
+        margin-bottom: 15px;
+      }
+
+      .title p {
+        color: #bcbcbc;
+      }
+
+      .calc-box {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(15px);
+        border-radius: 30px;
+        padding: 50px;
+        max-width: 700px;
+        margin: auto;
+      }
+
+      .input-group {
+        margin-bottom: 25px;
+      }
+
+      .input-group label {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 15px;
+        color: #ddd;
+      }
+
+      .input-group input {
+        width: 100%;
+        padding: 18px;
+        border: none;
+        outline: none;
+        border-radius: 15px;
+        background: #181818;
+        color: white;
+        font-size: 16px;
+      }
+
+      .calc-btn {
+        width: 100%;
+        padding: 18px;
+        border: none;
+        border-radius: 15px;
+        background: linear-gradient(45deg, #ff9100, #ffbf00);
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .calc-btn:hover {
+        transform: scale(1.02);
+      }
+
+      .result {
+        margin-top: 40px;
+        text-align: center;
+        display: none;
+      }
+
+      .result h3 {
+        font-size: 38px;
+        margin-bottom: 10px;
+        color: #ffbf00;
+      }
+
+      .result p {
+        color: #ddd;
+        margin: 10px 0;
+        font-size: 18px;
+      }
+
+      
+
+      .cards {
+        padding: 100px 10%;
+      }
+
+      .card-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 25px;
+        padding: 40px 30px;
+        transition: 0.4s;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 0 30px rgba(255, 145, 0, 0.2);
+      }
+
+      .card h3 {
+        font-size: 28px;
+        margin-bottom: 15px;
+      }
+
+      .card p {
+        color: #cfcfcf;
+        line-height: 1.8;
+      }
+
+      
+
+      footer {
+        text-align: center;
+        padding: 50px 10%;
+        color: #999;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+    
+
+      @media (max-width: 768px) {
+        .hero-content h1 {
+          font-size: 48px;
+        }
+
+        .title h2 {
+          font-size: 36px;
+        }
+
+        .calc-box {
+          padding: 30px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-glow bg1"></div>
+    <div class="bg-glow bg2"></div>
+
+
+
+    <nav>
+      <div class="logo">SURVIVE+</div>
+
+      <ul>
+    <li><a href="#">Home</a></li>
+    <li><a href="#calc">Calculator</a></li>
+    <li><a href="#tips">Tips</a></li>
+      </ul>
+    </nav>
+
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Bertahan Hidup di <span>Tanggal Tua</span></h1>
+
+        <p>
+          Website survival mahasiswa & anak kos untuk menghitung apakah dompetmu
+          masih bisa bertahan sampai akhir bulan.
+        </p>
+
+        <div class="hero-btn">
+          <button onclick="scrollToCalc()">MULAI SURVIVAL</button>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="calculator" id="calc">
+      <div class="title">
+        <h2>Financial Survival Calculator</h2>
+        <p>Hitung peluang hidupmu sekarang 😭</p>
+      </div>
+
+      <div class="calc-box">
+        <div class="input-group">
+          <label>Sisa Uang (Rp)</label>
+          <input type="number" id="money" placeholder="Contoh: 50000" />
+        </div>
+
+        <div class="input-group">
+          <label>Sisa Hari Menuju Gajian</label>
+          <input type="number" id="days" placeholder="Contoh: 10" />
+        </div>
+
+        <button class="calc-btn" onclick="calculateSurvival()">
+          HITUNG NASIBKU
+        </button>
+
+        <div class="result" id="result">
+          <h3 id="status"></h3>
+
+          <p id="daily"></p>
+
+        <p id="resultTips"></p>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section class="cards" id="tips">
+      <div class="title">
+        <h2>Level Survival</h2>
+        <p>Semoga tidak sampai level terakhir 😭</p>
+      </div>
+
+      <div class="card-container">
+        <div class="card">
+          <h3>💸 Sultan Aman</h3>
+          <p>Dompet masih tebal. Hidup tenang tanpa rasa takut.</p>
+        </div>
+
+        <div class="card">
+          <h3>🍔 Masih Selamat</h3>
+          <p>Masih bisa nongkrong, tapi jangan terlalu boros.</p>
+        </div>
+
+        <div class="card">
+          <h3>🍜 Mode Indomie</h3>
+          <p>Mulai berteman dengan mie instan dan air galon.</p>
+        </div>
+
+        <div class="card">
+          <h3>☠ Tinggal Doa</h3>
+          <p>Saldo kritis. Tidur adalah solusi hemat terbaik.</p>
+        </div>
+      </div>
+    </section>
+
+
+
+    <footer>© 2026 SURVIVE+ — Financial Survival for Anak Kos</footer>
+
+    <script>
+      function scrollToCalc() {
+        document.getElementById("calc").scrollIntoView({
+          behavior: "smooth",
+        });
+      }
+
+      function calculateSurvival() {
+        let money = parseInt(document.getElementById("money").value);
+        let days = parseInt(document.getElementById("days").value);
+
+        let result = document.getElementById("result");
+        let status = document.getElementById("status");
+        let daily = document.getElementById("daily");
+        let tips = document.getElementById("resultTips");
+
+        if (!money || !days) {
+          alert("Isi dulu datanya 😭");
+          return;
+        }
+
+        let perDay = Math.floor(money / days);
+
+        let textStatus = "";
+        let textTips = "";
+
+        if (perDay >= 50000) {
+          textStatus = "💸 Sultan Aman";
+          textTips = "Gas terus, tapi tetap jangan checkout sembarangan.";
+        } else if (perDay >= 20000) {
+          textStatus = "🍔 Masih Selamat";
+          textTips = "Masih aman buat jajan tipis-tipis.";
+        } else if (perDay >= 10000) {
+          textStatus = "😬 Waspada";
+          textTips = "Kurangi nongkrong dan kopi mahal.";
+        } else if (perDay >= 5000) {
+          textStatus = "🍜 Mode Indomie";
+          textTips = "Selamat datang di era mie instan.";
+        } else {
+          textStatus = "☠ Tinggal Doa";
+          textTips = "Tidur lebih cepat agar tidak lapar.";
+        }
+
+        result.style.display = "block";
+
+        status.innerHTML = textStatus;
+        daily.innerHTML =
+          "Kamu hanya bisa memakai <b>Rp " +
+          perDay.toLocaleString() +
+          "/hari</b>";
+        tips.innerHTML = textTips;
+      }
+    </script>
+  </body>
+</html>
